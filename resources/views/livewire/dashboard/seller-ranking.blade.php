@@ -1,6 +1,6 @@
 <div class="h-full min-w-0">
     <x-dashboard.panel title="Ranking de vendedores"
-                       subtitle="Cotizaciones cerradas en los últimos {{ $this::METRICS_WINDOW_DAYS }} días">
+                       subtitle="Cotizaciones cerradas en el periodo">
         @if($this->sellers->isEmpty())
             <p class="py-8 text-center text-sm text-gray-400 dark:text-gray-500">Sin cotizaciones cerradas en el periodo.</p>
         @else

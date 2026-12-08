@@ -11,7 +11,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tarjeta "Leads nuevos": leads creados esta semana y hoy.
+ * Tarjeta "Leads nuevos": leads creados en el periodo (y hoy, si el periodo incluye el día de hoy).
  *
  * En la vista general del admin solo cuenta los leads que llegan automáticamente
  * (usuario `system_meta`); en las demás vistas, los propios o compartidos del usuario efectivo.
@@ -22,17 +22,14 @@ class NewLeadsCard extends Component
 
     public bool $showModal = false;
 
-    /** week | today */
-    public string $modalPeriod = 'week';
+    /** period | today */
+    public string $modalScope = 'period';
 
-    private function newLeadsQuery(string $period): Builder
+    private function newLeadsQuery(string $scope): Builder
     {
-        $query = $this->scopedLeads()
-            ->when(
-                $period === 'week',
-                fn (Builder $q) => $q->whereDate('creat_at', '>=', now()->startOfWeek()),
-                fn (Builder $q) => $q->whereDate('creat_at', today()),
-            );
+        $query = $scope === 'today'
+            ? $this->scopedLeads()->whereDate('creat_at', today())
+            : $this->leadsInPeriod();
 
         if ($this->isGeneralView()) {
             $metaUserId = User::where('first_name', 'system_meta')->value('id');
@@ -46,9 +43,9 @@ class NewLeadsCard extends Component
     }
 
     #[Computed]
-    public function countThisWeek(): int
+    public function countInPeriod(): int
     {
-        return $this->newLeadsQuery('week')->count();
+        return $this->newLeadsQuery('period')->count();
     }
 
     #[Computed]
@@ -57,15 +54,15 @@ class NewLeadsCard extends Component
         return $this->newLeadsQuery('today')->count();
     }
 
-    public function openModal(string $period): void
+    public function openModal(string $scope): void
     {
-        $this->modalPeriod = $period === 'today' ? 'today' : 'week';
+        $this->modalScope = $scope === 'today' ? 'today' : 'period';
         $this->showModal = true;
     }
 
     public function modalList(): Collection
     {
-        return $this->newLeadsQuery($this->modalPeriod)
+        return $this->newLeadsQuery($this->modalScope)
             ->with([
                 'user:id,first_name,paternal_surname,avatar',
                 'company:id,name,avatar',

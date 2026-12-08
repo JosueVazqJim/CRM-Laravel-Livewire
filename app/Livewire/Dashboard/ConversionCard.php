@@ -11,7 +11,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tarjeta "Tasa de conversión": ganadas / (ganadas + perdidas) en los últimos METRICS_WINDOW_DAYS días.
+ * Tarjeta "Tasa de conversión": ganadas / (ganadas + perdidas) dentro del periodo.
  */
 class ConversionCard extends Component
 {
@@ -28,7 +28,7 @@ class ConversionCard extends Component
     #[Computed]
     public function stats(): array
     {
-        $counts = $this->closedVersionsInWindow()
+        $counts = $this->closedVersionsInPeriod()
             ->selectRaw('status, COUNT(*) as cnt')
             ->groupBy('status')
             ->pluck('cnt', 'status');
@@ -53,7 +53,7 @@ class ConversionCard extends Component
 
     public function modalList(): Collection
     {
-        return $this->closedVersionsInWindow()
+        return $this->closedVersionsInPeriod()
             ->when($this->modalFilter !== 'all', fn (Builder $q) => $q->where('status', $this->modalFilter))
             ->with(['quote.user', 'quote.lead', 'quote.company'])
             ->orderByDesc('updated_at')

@@ -1,19 +1,21 @@
 <div class="h-full min-w-0">
-    <x-dashboard.stat-card title="Leads nuevos esta semana" icon="o-user-plus"
+    <x-dashboard.stat-card title="Leads nuevos en el periodo" icon="o-user-plus"
                            icon-class="text-sky-600 dark:text-sky-400" icon-bg-class="bg-sky-100 dark:bg-sky-500/10">
-        <h3 wire:click="openModal('week')"
+        <h3 wire:click="openModal('period')"
             class="mt-2 text-3xl font-bold text-gray-900 dark:text-white cursor-pointer hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-            {{ $this->countThisWeek }}
+            {{ $this->countInPeriod }}
         </h3>
 
-        <p wire:click="openModal('today')"
-           class="mt-2 text-xs text-sky-600 dark:text-sky-400 cursor-pointer hover:underline">
-            {{ $this->countToday }} llegaron hoy
-        </p>
+        @if($this->periodIncludesToday())
+            <p wire:click="openModal('today')"
+               class="mt-2 text-xs text-sky-600 dark:text-sky-400 cursor-pointer hover:underline">
+                {{ $this->countToday }} llegaron hoy
+            </p>
+        @endif
     </x-dashboard.stat-card>
 
     <x-mary-modal wire:model="showModal"
-        :title="$modalPeriod === 'week' ? 'Leads nuevos esta semana' : 'Leads que llegaron hoy'">
+        :title="$modalScope === 'today' ? 'Leads que llegaron hoy' : 'Leads nuevos en el periodo'">
 
         @if($showModal)
             @php $leads = $this->modalList() @endphp

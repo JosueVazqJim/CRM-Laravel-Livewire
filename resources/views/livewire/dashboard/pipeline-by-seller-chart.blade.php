@@ -1,5 +1,5 @@
 <div class="h-full min-w-0">
-    <x-dashboard.chart-card title="Pipeline por vendedor" subtitle="Cotizaciones por etapa">
+    <x-dashboard.chart-card title="Pipeline por vendedor" subtitle="Cotizaciones del periodo por etapa">
         @if($userId === null)
             <x-slot:actions>
                 <div class="w-48">

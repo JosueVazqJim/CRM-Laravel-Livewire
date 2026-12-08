@@ -5,7 +5,7 @@ namespace App\Livewire\Dashboard;
 use Illuminate\Support\Collection;
 
 /**
- * Gráfica "Leads por etapa": conteo de leads en cada etapa del embudo.
+ * Gráfica "Leads por etapa": conteo de leads creados en el periodo, por etapa del embudo.
  */
 class LeadsByStageChart extends DashboardChart
 {
@@ -29,7 +29,7 @@ class LeadsByStageChart extends DashboardChart
 
     protected function series(): Collection
     {
-        return $this->scopedLeads()
+        return $this->leadsInPeriod()
             ->get(['id', 'funnel_stage'])
             ->groupBy('funnel_stage')
             ->map(fn (Collection $leads): int => $leads->count());

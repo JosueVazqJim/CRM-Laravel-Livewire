@@ -1,5 +1,5 @@
 @php
-    $percentage = $this->changeVsLastMonth;
+    $percentage = $this->changeVsPreviousPeriod;
 
     $textColor = match (true) {
         $percentage > 0 => 'text-emerald-600 dark:text-emerald-400',
@@ -15,14 +15,14 @@
 @endphp
 
 <div class="h-full min-w-0">
-    <x-dashboard.stat-card title="Pipeline del mes" icon="o-banknotes" :icon-class="$textColor" :icon-bg-class="$bgColor">
+    <x-dashboard.stat-card title="Pipeline del periodo" icon="o-banknotes" :icon-class="$textColor" :icon-bg-class="$bgColor">
         <h3 wire:click="openModal"
             class="mt-2 text-3xl font-bold text-gray-900 dark:text-white cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
-            {{ $this->totalThisMonth }} USD
+            {{ $this->total }} USD
         </h3>
 
         <p class="mt-2 text-xs {{ $textColor }}">
-            {{ $percentage }}% respecto al mes pasado
+            {{ $percentage }}% respecto al periodo anterior
         </p>
     </x-dashboard.stat-card>
 
@@ -31,7 +31,7 @@
             @php $versions = $this->modalList() @endphp
 
             @if($versions->isEmpty())
-                <x-dashboard.modal-empty message="No hay cotizaciones exitosas este mes." />
+                <x-dashboard.modal-empty message="No hay cotizaciones exitosas en este periodo." />
             @else
                 <div class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
                     @foreach($versions as $version)

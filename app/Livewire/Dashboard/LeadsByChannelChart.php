@@ -5,7 +5,7 @@ namespace App\Livewire\Dashboard;
 use Illuminate\Support\Collection;
 
 /**
- * Gráfica "Leads por canal": origen de los leads (`undermine_channel`).
+ * Gráfica "Leads por canal": origen (`undermine_channel`) de los leads creados en el periodo.
  */
 class LeadsByChannelChart extends DashboardChart
 {
@@ -38,7 +38,7 @@ class LeadsByChannelChart extends DashboardChart
 
     protected function series(): Collection
     {
-        return $this->scopedLeads()
+        return $this->leadsInPeriod()
             ->selectRaw('undermine_channel, COUNT(*) as total')
             ->groupBy('undermine_channel')
             ->orderByDesc('total')

@@ -1,6 +1,6 @@
 <div class="h-full min-w-0">
     <x-dashboard.panel title="Cotizaciones sin movimiento"
-                       subtitle="Abiertas y sin cambios en más de {{ $this::STALE_QUOTE_DAYS }} días">
+                       subtitle="Creadas en el periodo, abiertas y sin cambios en más de {{ $this::STALE_QUOTE_DAYS }} días">
         @if($this->versions->isEmpty())
             <p class="py-8 text-center text-sm text-gray-400 dark:text-gray-500">Todo al día 🎉</p>
         @else

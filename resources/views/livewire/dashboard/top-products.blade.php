@@ -1,8 +1,8 @@
 <div class="h-full min-w-0">
     <x-dashboard.panel title="Productos más vendidos"
-                       subtitle="Histórico por ingreso en cotizaciones exitosas (USD, con descuento)">
+                       subtitle="Por ingreso en cotizaciones exitosas del periodo (USD, con descuento)">
         @if($this->products->isEmpty())
-            <p class="py-8 text-center text-sm text-gray-400 dark:text-gray-500">Aún no hay ventas registradas.</p>
+            <p class="py-8 text-center text-sm text-gray-400 dark:text-gray-500">No hay ventas en este periodo.</p>
         @else
             <div class="mt-4 overflow-x-auto">
                 <table class="table table-sm">

@@ -10,8 +10,8 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tarjeta "Cotizaciones abiertas": cantidad y monto de las versiones vigentes en proceso o validación,
- * más el ticket promedio de las ganadas en los últimos METRICS_WINDOW_DAYS días.
+ * Tarjeta "Cotizaciones abiertas": cantidad y monto de las versiones vigentes en proceso o validación
+ * creadas en el periodo, más el ticket promedio de las ganadas en el periodo.
  */
 class OpenQuotesCard extends Component
 {
@@ -38,7 +38,7 @@ class OpenQuotesCard extends Component
     #[Computed]
     public function avgWonTicket(): float
     {
-        return round((float) $this->closedVersionsInWindow()
+        return round((float) $this->closedVersionsInPeriod()
             ->where('status', QuoteVersion::STATUS_EXITOSA)
             ->avg('total'), 2);
     }

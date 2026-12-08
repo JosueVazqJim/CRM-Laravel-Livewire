@@ -9,7 +9,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Lista "Cotizaciones sin movimiento": abiertas y sin cambios en más de STALE_QUOTE_DAYS días.
+ * Lista "Cotizaciones sin movimiento": creadas en el periodo, abiertas y sin cambios en más de STALE_QUOTE_DAYS días.
  */
 class StaleQuotes extends Component
 {

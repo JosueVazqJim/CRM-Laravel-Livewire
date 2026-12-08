@@ -12,7 +12,8 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tabla "Productos más vendidos": top 5 por ingreso en cotizaciones exitosas (precio con descuento, en USD).
+ * Tabla "Productos más vendidos": top 5 por ingreso en cotizaciones exitosas cerradas en el periodo
+ * (precio con descuento, en USD).
  */
 class TopProducts extends Component
 {
@@ -25,6 +26,7 @@ class TopProducts extends Component
             ->whereNotNull('product_id')
             ->whereHas('quoteVersion', fn (Builder $v) => $v
                 ->where('status', QuoteVersion::STATUS_EXITOSA)
+                ->whereBetween('closed_at', [$this->periodStart(), $this->periodEnd()])
                 ->whereHas('quote', fn (Builder $q) => $this->applyQuoteScope($q)))
             ->selectRaw('product_id,
                 SUM(quantity) as units,

@@ -24,7 +24,7 @@
                 <x-dashboard.modal-empty message="No hay cotizaciones abiertas." />
             @else
                 <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                    En proceso o en validación, ordenadas de la más antigua a la más reciente sin cambios.
+                    Creadas en el periodo, en proceso o en validación, ordenadas de la más antigua a la más reciente sin cambios.
                 </p>
 
                 <div class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">

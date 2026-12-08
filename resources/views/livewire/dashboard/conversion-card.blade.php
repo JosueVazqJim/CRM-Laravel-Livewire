@@ -1,12 +1,8 @@
 @php $stats = $this->stats; @endphp
 
 <div class="h-full min-w-0">
-    <x-dashboard.stat-card icon="o-arrow-trending-up"
+    <x-dashboard.stat-card title="Tasa de conversión" icon="o-arrow-trending-up"
                            icon-class="text-violet-600 dark:text-violet-400" icon-bg-class="bg-violet-100 dark:bg-violet-500/10">
-        <x-slot:title>
-            Tasa de conversión
-            <span class="text-xs">({{ $this::METRICS_WINDOW_DAYS }} días)</span>
-        </x-slot:title>
 
         <h3 wire:click="openModal('all')"
             class="mt-2 text-3xl font-bold text-gray-900 dark:text-white cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
@@ -23,7 +19,7 @@
     </x-dashboard.stat-card>
 
     <x-mary-modal wire:model="showModal"
-        title="Cotizaciones cerradas (últimos {{ $this::METRICS_WINDOW_DAYS }} días)">
+        title="Cotizaciones cerradas en el periodo">
 
         @if($showModal)
             @php $versions = $this->modalList() @endphp

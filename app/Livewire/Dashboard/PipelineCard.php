@@ -3,17 +3,15 @@
 namespace App\Livewire\Dashboard;
 
 use App\Livewire\Dashboard\Concerns\WithDashboardFilters;
-use App\Models\Quotes\QuoteVersion;
 use App\Models\Users\User;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tarjeta "Pipeline del mes": total de cotizaciones exitosas cerradas este mes
- * y variación contra el mes anterior.
+ * Tarjeta "Pipeline": total de cotizaciones exitosas cerradas en el periodo
+ * y variación contra el periodo anterior de la misma duración.
  */
 class PipelineCard extends Component
 {
@@ -21,35 +19,25 @@ class PipelineCard extends Component
 
     public bool $showModal = false;
 
-    private function wonVersionsThisMonth(): Builder
-    {
-        return $this->scopedVersions()
-            ->where('status', QuoteVersion::STATUS_EXITOSA)
-            ->where('closed_at', '>=', now()->startOfMonth());
-    }
-
     #[Computed]
-    public function totalThisMonth(): float
+    public function total(): float
     {
-        return round((float) $this->wonVersionsThisMonth()->sum('total'), 2);
+        return round((float) $this->wonVersionsInPeriod()->sum('total'), 2);
     }
 
     /**
-     * Variación porcentual contra el mes anterior (100 si el mes anterior no tuvo ventas).
+     * Variación porcentual contra el periodo anterior (100 si el periodo anterior no tuvo ventas).
      */
     #[Computed]
-    public function changeVsLastMonth(): float
+    public function changeVsPreviousPeriod(): float
     {
-        $lastMonth = (float) $this->scopedVersions()
-            ->where('status', QuoteVersion::STATUS_EXITOSA)
-            ->whereBetween('closed_at', [now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth()])
-            ->sum('total');
+        $previous = (float) $this->wonVersionsInPeriod($this->previousPeriod())->sum('total');
 
-        if ($lastMonth <= 0) {
+        if ($previous <= 0) {
             return 100;
         }
 
-        return round((($this->totalThisMonth - $lastMonth) / $lastMonth) * 100, 2);
+        return round((($this->total - $previous) / $previous) * 100, 2);
     }
 
     public function openModal(): void
@@ -59,7 +47,7 @@ class PipelineCard extends Component
 
     public function modalList(): Collection
     {
-        return $this->wonVersionsThisMonth()
+        return $this->wonVersionsInPeriod()
             ->with(['quote.user', 'quote.lead', 'quote.company'])
             ->orderByDesc('closed_at')
             ->get();
@@ -68,13 +56,13 @@ class PipelineCard extends Component
     public function modalTitle(): string
     {
         if (! auth()->user()->hasRole('admin')) {
-            return 'Cotizaciones que generaron el pipeline del mes';
+            return 'Cotizaciones que generaron el pipeline del periodo';
         }
 
         return match (true) {
-            $this->isGeneralView() => 'Cotizaciones del mes (todos los vendedores)',
-            $this->userId === auth()->id() => 'Mis cotizaciones del mes',
-            default => 'Cotizaciones del mes de '.(User::find($this->userId)?->name ?? 'usuario'),
+            $this->isGeneralView() => 'Cotizaciones del periodo (todos los vendedores)',
+            $this->userId === auth()->id() => 'Mis cotizaciones del periodo',
+            default => 'Cotizaciones del periodo de '.(User::find($this->userId)?->name ?? 'usuario'),
         };
     }
 

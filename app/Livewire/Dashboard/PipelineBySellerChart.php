@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 
 /**
- * Gráfica "Pipeline por vendedor": cotizaciones por estado.
+ * Gráfica "Pipeline por vendedor": versiones de cotización creadas en el periodo, por estado.
  *
  * Con usuario efectivo muestra las de ese usuario; en la vista general del admin
  * se elige el vendedor con un selector propio (`sellerId`).
@@ -56,6 +56,7 @@ class PipelineBySellerChart extends DashboardChart
         $sellerId = $this->userId ?? $this->resolveSellerId();
 
         return QuoteVersion::query()
+            ->whereBetween('created_at', [$this->periodStart(), $this->periodEnd()])
             ->whereHas('quote', function ($q) use ($sellerId): void {
                 if ($this->companyId) {
                     $q->where('company_id', $this->companyId);

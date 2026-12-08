@@ -12,7 +12,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Tabla "Ranking de vendedores": cotizaciones cerradas en los últimos METRICS_WINDOW_DAYS días.
+ * Tabla "Ranking de vendedores": cotizaciones cerradas (ganadas o perdidas) en el periodo.
  * Solo para el admin en la vista general.
  */
 class SellerRanking extends Component
@@ -30,7 +30,7 @@ class SellerRanking extends Component
             ->join('quotes', 'quotes.id', '=', 'quote_versions.quote_id')
             ->when($this->companyId, fn (Builder $q) => $q->where('quotes.company_id', $this->companyId))
             ->whereIn('quote_versions.status', [QuoteVersion::STATUS_EXITOSA, QuoteVersion::STATUS_SIN_EXITO])
-            ->where('quote_versions.updated_at', '>=', now()->subDays(self::METRICS_WINDOW_DAYS))
+            ->whereBetween('quote_versions.updated_at', [$this->periodStart(), $this->periodEnd()])
             ->selectRaw("quotes.user_id,
                 SUM(CASE WHEN quote_versions.status = 'exitosa' THEN 1 ELSE 0 END) as won,
                 SUM(CASE WHEN quote_versions.status = 'sin_exito' THEN 1 ELSE 0 END) as lost,
