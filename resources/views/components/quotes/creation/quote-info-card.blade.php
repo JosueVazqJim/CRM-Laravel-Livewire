@@ -33,7 +33,7 @@
                         <span class="text-gray-400 sm:text-sm">$</span>
                     </div>
                     <x-mary-input
-                            wire:model.live="quoteForm.shipping_price"
+                            wire:model.live.blur="quoteForm.shipping_price"
                             type="number"
                             step="0.01"
                             min="0"
