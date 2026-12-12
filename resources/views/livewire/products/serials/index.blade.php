@@ -82,6 +82,17 @@
             @endif
             @endscope
 
+            @scope('cell_lead_name', $serials)
+            @php $lead = $serials->quoteVersion?->quote?->lead @endphp
+            @if($lead)
+                <a href="{{ route('leads.show', $lead) }}" wire:navigate class="link link-hover font-medium text-primary">
+                    {{ $lead->name_company ?: 'Lead #'.$lead->id }}
+                </a>
+            @else
+                <span class="text-gray-400 text-sm">—</span>
+            @endif
+            @endscope
+
 {{--            @scope('cell_flag_color', $serials)--}}
 {{--            @if($serials->flag_color)--}}
 {{--                <div class="flex items-center gap-2">--}}

@@ -270,7 +270,7 @@ class Index extends Component
     public function getSerialsProperty(): LengthAwarePaginator
     {
         $query = ProductSerial::query()
-            ->with(['registeredBy', 'quoteVersion:id,folio']); // Eager load para evitar N+1
+            ->with(['registeredBy', 'quoteVersion:id,folio,quote_id', 'quoteVersion.quote:id,lead_id', 'quoteVersion.quote.lead:id,name_company']); // Eager load para evitar N+1
 
         if ($this->product) {
             $query->where('product_id', $this->product->id);
@@ -341,6 +341,7 @@ class Index extends Component
             ['key' => 'entered_stock_at', 'label' => 'Entrada al Stock', 'format' => ['date', 'd/m/Y']],
             ['key' => 'sold_at', 'label' => 'Fecha de Venta', 'sortBy' => 'sold_at', 'format' => ['date', 'd/m/Y H:i']],
             ['key' => 'quote_folio', 'label' => 'Folio Cotización'],
+            ['key' => 'lead_name', 'label' => 'Lead', 'disableLink' => true],
             ['key' => 'registeredBy.name', 'label' => 'Registrado por'],
         ];
     }
